@@ -15,12 +15,21 @@ const t = p.get("t") || "", s = p.get("s") || "";
 const enc = x => x.split("/").map(encodeURIComponent).join("/").replace(/\(/g, "%28").replace(/\)/g, "%29");
 const apps = {dotx:"ms-word",docx:"ms-word",xltx:"ms-excel",xlsx:"ms-excel",potx:"ms-powerpoint",pptx:"ms-powerpoint"};
 const app = apps[t.split(".").pop().toLowerCase()];
+const m = document.getElementById("m");
 if (!app || !s || (t + s).includes("..") || /[|:]/.test(t + s)) {
-  document.getElementById("m").textContent = "Ongeldige koppeling. Neem contact op met de proceseigenaar.";
+  m.textContent = "Ongeldige koppeling. Neem contact op met de proceseigenaar.";
 } else {
   const url = app + ":nft|u|" + base + enc(t) + "|s|" + base + enc(s);
   document.getElementById("l").href = url;
   document.getElementById("h").style.display = "block";
+  let klaar = false;
+  const sluiten = () => {
+    if (klaar) return; klaar = true;
+    m.textContent = "Het formulier is geopend. Je kunt dit tabblad sluiten.";
+    setTimeout(() => window.close(), 1500);
+  };
+  window.addEventListener("blur", sluiten);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) sluiten(); });
   location.href = url;
 }
 </script>
