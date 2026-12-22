@@ -2,12 +2,12 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<title>Formulier openen</title>
+<title>Open form</title>
 <style>body{font-family:Segoe UI,Arial,sans-serif;margin:40px;color:#333}a{color:#6b2c91}</style>
 </head>
 <body>
-<p id="m">Het formulier wordt geopend in de bureaublad-app…</p>
-<p id="h" style="display:none">Gebeurt er niets? <a id="l" href="#">Klik hier om het formulier te openen</a>.</p>
+<p id="m">The form is opening in the desktop application...</p>
+<p id="h" style="display:none">Nothing happening? <a id="l" href="#">Click here to open the form</a>.</p>
 <script>
 const base = "https://brandmastersnl.sharepoint.com/sites/Processen/Gedeelde%20documenten/";
 const p = new URLSearchParams(location.search);
@@ -17,7 +17,7 @@ const apps = {dotx:"ms-word",docx:"ms-word",xltx:"ms-excel",xlsx:"ms-excel",potx
 const app = apps[t.split(".").pop().toLowerCase()];
 const m = document.getElementById("m");
 if (!app || !s || (t + s).includes("..") || /[|:]/.test(t + s)) {
-  m.textContent = "Ongeldige koppeling. Neem contact op met de proceseigenaar.";
+ m.textContent = "Invalid link. Please contact the process owner.";
 } else {
   const url = app + ":nft|u|" + base + enc(t) + "|s|" + base + enc(s);
   document.getElementById("l").href = url;
@@ -25,7 +25,7 @@ if (!app || !s || (t + s).includes("..") || /[|:]/.test(t + s)) {
   let klaar = false;
   const sluiten = () => {
     if (klaar) return; klaar = true;
-    m.textContent = "Het formulier is geopend. Je kunt dit tabblad sluiten.";
+    m.textContent = "The form has been opened. You can close this tab.";
     setTimeout(() => window.close(), 1500);
   };
   window.addEventListener("blur", sluiten);
