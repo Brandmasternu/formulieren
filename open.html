@@ -1,37 +1,120 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Open form</title>
-<style>body{font-family:Segoe UI,Arial,sans-serif;margin:40px;color:#333}a{color:#6b2c91}</style>
-</head>
-<body>
-<p id="m">The form is opening in the desktop application...</p>
-<p id="h" style="display:none">Nothing happening? <a id="l" href="#">Click here to open the form</a>.</p>
-<script>
-const base = "https://brandmastersnl.sharepoint.com/sites/Processen/Gedeelde%20documenten/";
-const p = new URLSearchParams(location.search);
-const t = p.get("t") || "", s = p.get("s") || "";
-const enc = x => x.split("/").map(encodeURIComponent).join("/").replace(/\(/g, "%28").replace(/\)/g, "%29");
-const apps = {dotx:"ms-word",docx:"ms-word",xltx:"ms-excel",xlsx:"ms-excel",potx:"ms-powerpoint",pptx:"ms-powerpoint"};
-const app = apps[t.split(".").pop().toLowerCase()];
-const m = document.getElementById("m");
-if (!app || !s || (t + s).includes("..") || /[|:]/.test(t + s)) {
- m.textContent = "Invalid link. Please contact the process owner.";
-} else {
-  const url = app + ":nft|u|" + base + enc(t) + "|s|" + base + enc(s);
-  document.getElementById("l").href = url;
-  document.getElementById("h").style.display = "block";
-  let klaar = false;
-  const sluiten = () => {
-    if (klaar) return; klaar = true;
-    m.textContent = "The form has been opened. You can close this tab.";
-    setTimeout(() => window.close(), 1500);
-  };
-  window.addEventListener("blur", sluiten);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) sluiten(); });
-  location.href = url;
+<style>
+body {
+    font-family: Segoe UI, Arial, sans-serif;
+    margin: 40px;
+    color: #333;
 }
+a {
+    color: #6b2c91;
+}
+</style>
+</head>
+
+<body>
+
+<p id="m">The form is opening in the desktop application...</p>
+
+<p id="h" style="display:none">
+Nothing happening?
+<a id="l" href="#">Click here to open the form</a>.
+</p>
+
+<script>
+
+const templateBase =
+"https://brandmastersnl.sharepoint.com/sites/Processen/System%20A/System%20A/";
+
+const saveBase =
+"https://brandmastersnl.sharepoint.com/sites/Processen/Gedeelde%20documenten/";
+
+const p = new URLSearchParams(location.search);
+
+const t = p.get("t") || "";
+const s = p.get("s") || "";
+
+const enc = x =>
+    x.split("/")
+     .map(encodeURIComponent)
+     .join("/")
+     .replace(/\(/g, "%28")
+     .replace(/\)/g, "%29");
+
+const apps = {
+    dotx: "ms-word",
+    docx: "ms-word",
+    xltx: "ms-excel",
+    xlsx: "ms-excel",
+    potx: "ms-powerpoint",
+    pptx: "ms-powerpoint"
+};
+
+const app = apps[t.split(".").pop().toLowerCase()];
+
+const m = document.getElementById("m");
+
+if (
+    !app ||
+    !s ||
+    !t ||
+    [t, s].some(x =>
+        x.startsWith("/") ||
+        x.split("/").includes("..") ||
+        /[|:\\]/.test(x)
+    )
+) {
+
+    m.textContent =
+    "Invalid link. Please contact the process owner.";
+
+} else {
+
+    const templateUrl = templateBase + enc(t);
+    const saveUrl = saveBase + enc(s);
+
+    const url =
+        app + ":nft|u|" +
+        templateUrl +
+        "|s|" +
+        saveUrl;
+
+    document.getElementById("l").href = url;
+
+    document.getElementById("h").style.display = "block";
+
+    let klaar = false;
+
+    const sluiten = () => {
+
+        if (klaar) return;
+
+        klaar = true;
+
+        m.textContent =
+        "The form has been opened. You can close this tab.";
+
+        setTimeout(() => window.close(), 1500);
+
+    };
+
+    window.addEventListener("blur", sluiten);
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (document.hidden) sluiten();
+        }
+    );
+
+    location.href = url;
+
+}
+
 </script>
+
 </body>
 </html>
