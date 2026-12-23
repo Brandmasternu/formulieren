@@ -66,4 +66,58 @@ if (
     !t ||
     !s ||
     [t, s].some(x =>
-        x.starts
+        x.startsWith("/") ||
+        x.split("/").includes("..") ||
+        /[|:\\?#]/.test(x)
+    )
+) {
+
+    m.textContent =
+        "Invalid link. Please contact the process owner.";
+
+} else {
+
+    const templateUrl = templateBase + enc(t);
+    const saveUrl = saveBase + enc(s);
+
+    const url =
+        app + ":nft|u|" +
+        templateUrl +
+        "|s|" +
+        saveUrl;
+
+    l.href = url;
+
+    h.style.display = "block";
+
+    let completed = false;
+
+    const finish = () => {
+
+        if (completed) return;
+
+        completed = true;
+
+        m.textContent =
+            "The form has been opened. You can now close this tab.";
+
+        h.style.display = "none";
+    };
+
+    window.addEventListener("blur", finish);
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (document.hidden) finish();
+        }
+    );
+
+    location.href = url;
+
+}
+
+</script>
+
+</body>
+</html>
