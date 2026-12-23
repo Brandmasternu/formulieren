@@ -25,24 +25,20 @@ Nothing happening?
 </p>
 
 <script>
-
 const templateBase =
-"https://brandmastersnl.sharepoint.com/sites/Processen/System%20A/System%20A/";
+    "https://brandmastersnl.sharepoint.com/sites/Processen/System%20A/";
 
 const saveBase =
-"https://brandmastersnl.sharepoint.com/sites/Processen/Gedeelde%20documenten/";
+    "https://brandmastersnl.sharepoint.com/sites/Processen/Gedeelde%20documenten/";
 
 const p = new URLSearchParams(location.search);
-
 const t = p.get("t") || "";
 const s = p.get("s") || "";
 
 const enc = x =>
     x.split("/")
      .map(encodeURIComponent)
-     .join("/")
-     .replace(/\(/g, "%28")
-     .replace(/\)/g, "%29");
+     .join("/");
 
 const apps = {
     dotx: "ms-word",
@@ -54,25 +50,21 @@ const apps = {
 };
 
 const app = apps[t.split(".").pop().toLowerCase()];
-
 const m = document.getElementById("m");
 
 if (
     !app ||
-    !s ||
     !t ||
+    !s ||
     [t, s].some(x =>
         x.startsWith("/") ||
         x.split("/").includes("..") ||
-        /[|:\\]/.test(x)
+        /[|:\\?#]/.test(x)
     )
 ) {
-
     m.textContent =
-    "Invalid link. Please contact the process owner.";
-
+        "Invalid link. Please contact the process owner.";
 } else {
-
     const templateUrl = templateBase + enc(t);
     const saveUrl = saveBase + enc(s);
 
@@ -83,37 +75,31 @@ if (
         saveUrl;
 
     document.getElementById("l").href = url;
-
     document.getElementById("h").style.display = "block";
 
-    let klaar = false;
+    let completed = false;
 
-    const sluiten = () => {
-
-        if (klaar) return;
-
-        klaar = true;
+    const finish = () => {
+        if (completed) return;
+        completed = true;
 
         m.textContent =
-        "The form has been opened. You can close this tab.";
+            "The form has been opened. You can close this tab.";
 
         setTimeout(() => window.close(), 1500);
-
     };
 
-    window.addEventListener("blur", sluiten);
+    window.addEventListener("blur", finish);
 
     document.addEventListener(
         "visibilitychange",
         () => {
-            if (document.hidden) sluiten();
+            if (document.hidden) finish();
         }
     );
 
     location.href = url;
-
 }
-
 </script>
 
 </body>
